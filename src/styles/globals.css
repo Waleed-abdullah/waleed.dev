@@ -119,43 +119,6 @@
   }
 
   /*
-   * Site background: the drifting dot terrain (modules/root-layout/
-   * terrain-background), fixed behind every page and fading out from the top
-   * of the viewport. It fades in once the first frame is drawn.
-   */
-  .terrain-background {
-    --terrain-alpha: 0.12;
-
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    /* As tall as the viewport with the phone toolbars hidden, so the canvas
-       keeps its size (and the mask its shape) while they slide in and out
-       during a scroll */
-    height: 100vh;
-    height: 100lvh;
-    pointer-events: none;
-    color: var(--foreground);
-    mask-image: radial-gradient(
-      ellipse 95% 75% at 50% 0%,
-      #000 25%,
-      transparent 100%
-    );
-    opacity: 0;
-    transition: opacity 600ms ease;
-  }
-
-  .dark .terrain-background {
-    --terrain-alpha: 0.1;
-  }
-
-  .terrain-background[data-ready] {
-    opacity: 1;
-  }
-
-  /*
    * Page scrollbar: always reserve the gutter so classic (always-visible)
    * scrollbars on macOS don't shift the layout when a page starts or stops
    * scrolling, and keep the scrollbar thin with no track background.

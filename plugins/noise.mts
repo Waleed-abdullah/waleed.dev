@@ -1,5 +1,5 @@
-// Small deterministic 3D value noise. The background uses the third axis as
-// time, so the pattern drifts without jumping.
+// Small deterministic 3D value noise, used for the dot terrain on the share
+// images.
 
 const hash = (x: number, y: number, z: number) => {
   let h =

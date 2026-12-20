@@ -9,8 +9,8 @@ import { toJs } from 'estree-util-to-js';
 import satori from 'satori';
 import type { Plugin } from 'vite';
 
-import { fbm3 } from '../src/modules/root-layout/terrain-background/noise.ts';
 import { getReadingMinutes, type MdastNode } from './mdx-headings.mts';
+import { fbm3 } from './noise.mts';
 
 /**
  * Generates the 1200x630 share images (og:image / twitter:image) into
@@ -108,8 +108,8 @@ const seedFrom = (value: string) =>
   [...value].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 997, 7) /
   10;
 
-// The site's terrain background as an SVG: dots sized by drifting noise,
-// fading out from the top like the live background's mask
+// A dot terrain as an SVG: dots sized by drifting noise,
+// fading out from the top
 const terrainSvg = (seed: number) => {
   const spacing = 18;
   const circles: string[] = [];
